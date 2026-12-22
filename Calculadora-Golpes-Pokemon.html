@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Dano Pokémon (1050)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <h1>Calculadora de Dano Pokémon</h1>
+
+  <nav class="tabs" role="tablist" aria-label="Seções da calculadora">
+    <button type="button" class="tab-button active" id="tab-button-calculadora" role="tab" aria-selected="true" aria-controls="tab-calculadora">Calculadora</button>
+    <button type="button" class="tab-button" id="tab-button-cadastro" role="tab" aria-selected="false" aria-controls="tab-cadastro">Meus Pokémon (Cadastro)</button>
+  </nav>
+
+  <datalist id="lista-pokemon"></datalist>
+  <datalist id="lista-itens-batalha"></datalist>
+
+  <div id="tab-calculadora" role="tabpanel" aria-labelledby="tab-button-calculadora">
+  <div class="grid">
+    <!-- LADO ATACANTE -->
+    <div class="card">
+      <h2>Atacante</h2>
+
+      <div class="row">
+        <div>
+          <label>Jogo do Atacante</label>
+          <select id="atkGame">
+            <option value="shine-rage">Shine / Rage (Gen 11)</option>
+            <option value="scarlet-violet">Scarlet / Violet (Gen 9)</option>
+            <option value="sword-shield">Sword / Shield (Gen 8)</option>
+            <option value="ultra-sun-ultra-moon">Ultra Sun / Ultra Moon (Gen 7)</option>
+            <option value="omega-ruby-alpha-sapphire">ORAS / X & Y (Gen 6)</option>
+            <option value="black-2-white-2">Black 2 / White 2 (Gen 5)</option>
+            <option value="heartgold-soulsilver">HGSS / Platinum (Gen 4)</option>
+            <option value="emerald">Emerald / FireRed (Gen 3)</option>
+            <option value="crystal">Gold / Silver / Crystal (Gen 2)</option>
+            <option value="red-blue">Red / Blue / Yellow (Gen 1)</option>
+          </select>
+        </div>
+        <div>
+          <label>Nível do Atacante</label>
+          <input id="atkLevel" type="number" min="1" max="100" value="50" />
+        </div>
+      </div>
+
+      <label>Pokémon Atacante (formas oficiais e personalizadas)</label>
+      <input id="atkSearch" list="lista-pokemon" placeholder="Digite nome ou nº (ex: 25 ou pikachu)..." />
+      <div class="status-msg" id="atkInfo"></div>
+      <div id="atkTypes"></div>
+
+      <label>Habilidade do Atacante</label>
+      <select id="atkAbility">
+        <option value="none">Nenhuma / Sem efeito</option>
+      </select>
+
+      <label>Item Segurável do Atacante</label>
+      <input list="lista-itens-batalha" id="atkItem" placeholder="Item do Atacante (opcional)" />
+      <div class="status-msg" id="atkItemEffect">Nenhum item aplicado.</div>
+
+      <div class="row">
+        <div>
+          <label>Ataque (Físico)</label>
+          <input id="atkStat" type="number" min="1" value="100" />
+        </div>
+        <div>
+          <label>Sp. Atk (Especial)</label>
+          <input id="spAtkStat" type="number" min="1" value="100" />
+        </div>
+      </div>
+
+      <label>Golpe do Atacante</label>
+      <select id="moveSelect">
+        <option value="">-- Selecione um Pokémon primeiro --</option>
+      </select>
+      <div class="status-msg" id="moveInfo"></div>
+
+      <div class="row">
+        <div>
+          <label>Poder do Golpe</label>
+          <input id="movePower" type="number" min="0" value="80" />
+        </div>
+        <div>
+          <label>Categoria e Tipo</label>
+          <div class="row" style="gap:6px;">
+            <select id="moveCategory">
+              <option value="physical">Físico</option>
+              <option value="special">Especial</option>
+              <option value="status">Status</option>
+            </select>
+            <select id="moveType"></select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LADO DEFENSOR -->
+    <div class="card">
+      <h2>Defensor</h2>
+
+      <div class="row">
+        <div>
+          <label>Jogo do Defensor</label>
+          <select id="defGame">
+            <option value="scarlet-violet">Scarlet / Violet (Gen 9)</option>
+            <option value="shine-rage">Shine / Rage (Gen 11)</option>
+            <option value="sword-shield">Sword / Shield (Gen 8)</option>
+            <option value="ultra-sun-ultra-moon">Ultra Sun / Ultra Moon (Gen 7)</option>
+            <option value="omega-ruby-alpha-sapphire">ORAS / X & Y (Gen 6)</option>
+            <option value="black-2-white-2">Black 2 / White 2 (Gen 5)</option>
+            <option value="heartgold-soulsilver">HGSS / Platinum (Gen 4)</option>
+            <option value="emerald">Emerald / FireRed (Gen 3)</option>
+            <option value="crystal">Gold / Silver / Crystal (Gen 2)</option>
+            <option value="red-blue">Red / Blue / Yellow (Gen 1)</option>
+          </select>
+        </div>
+        <div>
+          <label>Nível do Defensor</label>
+          <input id="defLevel" type="number" min="1" max="100" value="50" />
+        </div>
+      </div>
+
+      <label>Pokémon Defensor (formas oficiais e personalizadas)</label>
+      <input id="defSearch" list="lista-pokemon" placeholder="Digite nome ou nº (ex: 6 ou charizard)..." />
+      <div class="status-msg" id="defInfo"></div>
+      <div id="defTypes"></div>
+
+      <label>Habilidade do Defensor</label>
+      <select id="defAbility">
+        <option value="none">Nenhuma / Sem efeito</option>
+      </select>
+
+      <label>Item Segurável do Defensor</label>
+      <input list="lista-itens-batalha" id="defItem" placeholder="Item do Defensor (opcional)" />
+      <div class="status-msg" id="defItemEffect">Nenhum item aplicado.</div>
+
+      <div class="row">
+        <div>
+          <label>HP Máximo</label>
+          <input id="defHp" type="number" min="1" value="150" />
+        </div>
+        <div>
+          <label>Defesa (Física)</label>
+          <input id="defStat" type="number" min="1" value="100" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Sp. Def (Especial)</label>
+          <input id="spDefStat" type="number" min="1" value="100" />
+        </div>
+        <div>
+          <label>Efetividade</label>
+          <input id="effectiveness" type="number" step="0.25" min="0" max="4" value="1" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLIMA E TERRENO DA BATALHA -->
+  <div class="card battle-field">
+    <div class="row">
+      <div>
+        <label for="battleWeather">Clima em Batalha</label>
+        <select id="battleWeather">
+          <option value="none">Nenhum (Clima Limpo)</option>
+          <option value="sun">Sol Forte (Sunny Day / Harsh Sunlight)</option>
+          <option value="rain">Chuva (Rain / Rain Dance)</option>
+          <option value="sandstorm">Tempestade de Areia (Sandstorm)</option>
+          <option value="snow">Neve (Snow — Gen 9)</option>
+          <option value="hail">Granizo (Hail — Gen 3–8)</option>
+          <option value="harsh-sun">Sol Extremamente Forte (Desolate Land)</option>
+          <option value="heavy-rain">Chuva Pesada (Primordial Sea)</option>
+          <option value="strong-winds">Ventos Fortes (Delta Stream)</option>
+        </select>
+      </div>
+      <div>
+        <label for="battleTerrain">Terreno em Batalha</label>
+        <select id="battleTerrain">
+          <option value="none">Nenhum (Sem Terreno)</option>
+          <option value="electric">Terreno Elétrico (Electric Terrain)</option>
+          <option value="grassy">Terreno Gramado (Grassy Terrain)</option>
+          <option value="psychic">Terreno Psíquico (Psychic Terrain)</option>
+          <option value="misty">Terreno de Névoa (Misty Terrain)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTÃO CALCULAR -->
+  <button class="btn-calc" onclick="calcularDano()">Calcular Dano</button>
+
+  <!-- RESULTADO DO CÁLCULO -->
+  <div class="result-box" id="resultBox">
+    <div class="result-main">Selecione os Pokémon, o golpe e clique em "Calcular Dano".</div>
+    <div class="result-sub">Cálculo direto: Nível, Stats, Poder, STAB, Efetividade, Mín/Máx e Crítico.</div>
+  </div>
+  </div>
+
+  <!-- CADASTRO MEUS POKÉMON (ATÉ 25) -->
+  <div id="tab-cadastro" role="tabpanel" aria-labelledby="tab-button-cadastro" style="display: none;">
+  <div class="card" id="customPokemonForm" style="margin-top:16px;">
+    <h2>Cadastrar em Meus Pokémon (Slots 1026 a 1050)</h2>
+    <p class="registration-count" id="contadoresSlots" aria-live="polite">Meus Pokémon: 0/25 | Golpes: 0/9</p>
+    <div class="row">
+      <div>
+        <label>Nome do Pokémon</label>
+        <input id="customName" placeholder="Ex.: Ignis" />
+      </div>
+      <div class="row">
+        <div>
+          <label>Tipo 1</label>
+          <select id="customType1"></select>
+        </div>
+        <div>
+          <label>Tipo 2 (Opcional)</label>
+          <select id="customType2"><option value="">Nenhum</option></select>
+        </div>
+      </div>
+    </div>
+
+    <div class="row" style="grid-template-columns: repeat(5, 1fr);">
+      <div><label>Base HP</label><input id="cHp" type="number" value="80" /></div>
+      <div><label>Base Atk</label><input id="cAtk" type="number" value="95" /></div>
+      <div><label>Base Def</label><input id="cDef" type="number" value="75" /></div>
+      <div><label>Base SpA</label><input id="cSpA" type="number" value="90" /></div>
+      <div><label>Base SpD</label><input id="cSpD" type="number" value="75" /></div>
+    </div>
+
+    <!--
+    <label>Golpes Personalizados (formato: Nome | Poder | Tipo | fisico/especial)</label>
+    <input id="customMovesInput" placeholder="Ex.: Chama Viva | 90 | fire | especial, Garra Rápida | 65 | normal | fisico" />
+    -->
+    <section class="move-section custom-moves-section" aria-labelledby="custom-moves-title">
+      <h3 class="move-section-title" id="custom-moves-title">Golpes Personalizados</h3>
+      <table class="moves-table">
+        <thead>
+          <tr class="moves-table-header">
+            <th>Nome do Golpe</th>
+            <th class="power-column">Poder</th>
+            <th class="type-column">Tipo</th>
+            <th class="category-column">Categoria</th>
+            <th class="remove-column"></th>
+          </tr>
+        </thead>
+        <tbody id="customMovesTable"></tbody>
+      </table>
+
+      <button type="button" class="add-custom-move" onclick="adicionarLinhaGolpe()">
+        + Adicionar Golpe
+      </button>
+    </section>
+
+    <datalist id="lista-golpes-oficiais"></datalist>
+
+    <section class="move-section api-moves-section" aria-labelledby="api-moves-title">
+      <h3 class="move-section-title" id="api-moves-title">Golpes Existentes <span>(PokéAPI)</span></h3>
+      <table class="moves-table">
+        <thead>
+          <tr class="moves-table-header">
+            <th>Procurar Golpe Oficial</th>
+            <th class="power-column">Poder</th>
+            <th class="type-column">Tipo</th>
+            <th class="category-column">Categoria</th>
+            <th class="remove-column"></th>
+          </tr>
+        </thead>
+        <tbody id="existingMovesTable"></tbody>
+      </table>
+      <button type="button" class="add-api-move" onclick="adicionarLinhaGolpeExistente()">+ Adicionar Golpe Existente</button>
+    </section>
+
+    <div class="pokemon-form-actions">
+      <button type="button" id="saveCustomPokemon" onclick="salvarMeuPokemon()">Salvar em Meus Pokémon</button>
+      <button type="button" id="cancelEditPokemon" onclick="cancelarEdicao()" hidden>Cancelar Edição</button>
+    </div>
+
+    <div class="row" style="margin-top:10px;">
+      <button type="button" onclick="exportarMeusPokemon()" style="background:#475569;">Exportar meus-pokemon.json</button>
+      <div>
+        <label for="importarPokemonArquivo">Importar meus-pokemon.json</label>
+        <input id="importarPokemonArquivo" type="file" accept="application/json,.json" onchange="importarMeusPokemon(this)" />
+      </div>
+    </div>
+    <div class="status-msg" id="statusArquivoPokemon">Verificando arquivo externo...</div>
+    <div class="meus-list" id="meusList" aria-live="polite"></div>
+  </div>
+  </div>
+
+  <script src="script.js"></script>
+  <!-- Conteúdo JavaScript legado; movido para script.js -->
+</body>
+</html>
